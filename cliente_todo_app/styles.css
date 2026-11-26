@@ -1,0 +1,273 @@
+/* Variables de Color y Tema - Rosa Pastel & Verde Pastel */
+:root {
+    /* Paleta Rosa Pastel */
+    --primary-color: #f48fb1;
+    --primary-hover: #ec407a;
+    --pink-soft: #fce4ec;
+    --pink-border: #f8bbd0;
+
+    /* Paleta Verde Pastel */
+    --success-color: #66bb6a;
+    --success-hover: #43a047;
+    --green-soft: #e8f5e9;
+    --green-border: #c8e6c9;
+
+    /* Estados y Neutros Cálidos */
+    --danger-color: #e57373;
+    --danger-hover: #ef5350;
+    --bg-color: #fff5f8;
+    --card-bg: #ffffff;
+    --text-color: #3e2723;
+    --text-muted: #7b666d;
+    --border-color: #f3d5df;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fff5f8 0%, #f1f8f4 100%);
+    min-height: 100vh;
+    color: var(--text-color);
+    padding: 25px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #d81b60;
+    font-size: 2.1rem;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: var(--text-muted);
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 6px 18px rgba(244, 143, 177, 0.12);
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    color: #ad1457;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+}
+
+/* Formulario compacto y centrado dentro del contenedor ancho */
+.form-card {
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.required {
+    color: #d81b60;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    background-color: #fffafb;
+    border: 1.5px solid var(--pink-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    color: var(--text-color);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: var(--primary-hover);
+    box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.25);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: #ffffff;
+}
+
+.btn-success:hover {
+    background: var(--success-hover);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background: var(--danger-hover);
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--pink-border);
+}
+
+.list-header h2 {
+    margin-bottom: 0;
+}
+
+.badge {
+    background: var(--green-soft);
+    color: #2e7d32;
+    border: 1px solid var(--green-border);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.status-message {
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    background: var(--pink-soft);
+    color: #ad1457;
+}
+
+.error-box {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================
+   ESTRUCTURA GRID PARA TAREAS (2 o 3 COLUMNAS)
+   ========================================== */
+.tareas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+/* Si la lista está vacía, el mensaje ocupa todo el ancho del grid */
+.tareas-grid > div:only-child:not(.tarea-item) {
+    grid-column: 1 / -1;
+}
+
+.tarea-item {
+    background: var(--pink-soft);
+    border: 1px solid var(--pink-border);
+    border-top: 5px solid var(--primary-color);
+    padding: 18px;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarea-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(244, 143, 177, 0.2);
+}
+
+/* Estado completado en Verde Pastel */
+.tarea-item.completada {
+    border-color: var(--green-border);
+    border-top-color: var(--success-color);
+    background: var(--green-soft);
+}
+
+.tarea-item.completada h3 {
+    text-decoration: line-through;
+    color: #558b2f;
+}
+
+.tarea-info h3 {
+    font-size: 1.1rem;
+    color: #880e4f;
+    margin-bottom: 8px;
+    word-break: break-word;
+}
+
+.tarea-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.tarea-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.tarea-acciones .btn {
+    padding: 8px 14px;
+    font-size: 0.88rem;
+}
